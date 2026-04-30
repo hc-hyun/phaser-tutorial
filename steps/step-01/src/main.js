@@ -1,5 +1,7 @@
 import Phaser from 'phaser';
+import tutorialMarkdown from '../TUTORIAL.md?raw';
 import './styles.css';
+import { createTutorialOverlay } from '../../../src/shared/tutorialOverlay.js';
 
 class GameScene extends Phaser.Scene {
   constructor() {
@@ -21,6 +23,8 @@ class GameScene extends Phaser.Scene {
       fontSize: '22px',
       color: '#dbeafe'
     }).setOrigin(0.5);
+
+    createTutorialOverlay(this, tutorialMarkdown);
   }
 }
 

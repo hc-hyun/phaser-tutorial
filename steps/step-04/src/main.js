@@ -1,5 +1,7 @@
 import Phaser from 'phaser';
+import tutorialMarkdown from '../TUTORIAL.md?raw';
 import './styles.css';
+import { createTutorialOverlay } from '../../../src/shared/tutorialOverlay.js';
 
 const TILE_SIZE = 64;
 const PLAYER_SPEED = 230;
@@ -51,6 +53,8 @@ class GameScene extends Phaser.Scene {
       stroke: '#111827',
       strokeThickness: 4
     });
+
+    createTutorialOverlay(this, tutorialMarkdown);
   }
 
   update() {

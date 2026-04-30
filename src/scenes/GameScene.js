@@ -1,4 +1,6 @@
 import Phaser from 'phaser';
+import tutorialMarkdown from '../../TUTORIAL.md?raw';
+import { createTutorialOverlay } from '../shared/tutorialOverlay.js';
 
 const WORLD_WIDTH = 1600;
 const WORLD_HEIGHT = 1200;
@@ -67,6 +69,7 @@ export class GameScene extends Phaser.Scene {
     this.createUi();
     this.createTimer();
     this.createCamera();
+    this.tutorialOverlay = createTutorialOverlay(this, tutorialMarkdown);
 
     this.physics.add.collider(this.player, this.walls);
     this.physics.add.overlap(this.player, this.gems, this.collectGem, null, this);
