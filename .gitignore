@@ -9,9 +9,6 @@ dist-ssr/
 .vite/
 .cache/
 
-# Local agent/skill workspace
-.agents/
-
 # Logs
 *.log
 npm-debug.log*
